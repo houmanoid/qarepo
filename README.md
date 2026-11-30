@@ -13,12 +13,17 @@ Boîte à outils QA basée sur Claude Code : skills, agents et outils pour accé
 | `performance/` | Scénarios et scripts de tests de charge (k6, JMeter, Gatling…) |
 | `security/` | Check-lists OWASP, configurations de scans (ZAP, Trivy…), rapports |
 | `docs/` | Offre de service, méthodologie, guides clients |
+| `targets/` | Applications cibles de démonstration lancées en local (ex. `juice-shop/`) |
 
 ## Utilisation avec Claude Code
 
 1. Cloner le dépôt et ouvrir Claude Code à la racine.
 2. Les skills de `.claude/skills/` et les agents de `.claude/agents/` sont chargés automatiquement.
 3. Lire `CLAUDE.md` pour les conventions du projet.
+
+## Démarrage rapide avec Juice Shop
+
+OWASP Juice Shop sert d'application cible fil rouge. Voir `targets/juice-shop/README.md` pour la lancer avec Docker, puis `functional/automated/juice-shop/README.md` pour exécuter les premiers tests Playwright.
 
 ## Feuille de route
 

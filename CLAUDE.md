@@ -8,6 +8,7 @@ Ce dépôt est une boîte à outils QA destinée à être vendue comme service a
 - Chaque agent vit dans `.claude/agents/<nom>.md` avec un frontmatter `name`, `description` et `tools`.
 - Les livrables clients ne doivent jamais contenir de données réelles, d'identifiants ou de secrets.
 - Tests fonctionnels dans `functional/`, performance dans `performance/`, sécurité dans `security/`.
+- Applications cibles de démonstration dans `targets/<app>/` (docker-compose + README), lancées uniquement en local.
 
 ## Sécurité
 - Ne lancer des tests de sécurité ou de charge que sur des cibles explicitement autorisées par le client (périmètre écrit).

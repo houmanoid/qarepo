@@ -13,6 +13,7 @@ Boîte à outils QA basée sur Claude Code : skills, agents et outils pour accé
 | `performance/` | Scénarios et scripts de tests de charge (k6, JMeter, Gatling…) |
 | `security/` | Check-lists OWASP, configurations de scans (ZAP, Trivy…), rapports |
 | `docs/` | Offre de service, méthodologie, guides clients |
+| `scripts/` | Scripts d'installation (ex. `installer-playwright.sh`) |
 | `targets/` | Applications cibles de démonstration lancées en local (ex. `juice-shop/`) |
 
 ## Utilisation avec Claude Code
@@ -23,7 +24,13 @@ Boîte à outils QA basée sur Claude Code : skills, agents et outils pour accé
 
 ## Démarrage rapide avec Juice Shop
 
-OWASP Juice Shop sert d'application cible fil rouge. Voir `targets/juice-shop/README.md` pour la lancer avec Docker, puis `functional/automated/juice-shop/README.md` pour exécuter les premiers tests Playwright.
+OWASP Juice Shop sert d'application cible fil rouge. Voir `targets/juice-shop/README.md` pour la lancer avec Docker, puis `functional/automated/juice-shop/README.md` pour exécuter les tests Playwright.
+
+| Besoin | Document |
+|---|---|
+| Installer Playwright sous Linux (un seul script) | `docs/playwright-deploiement.md` |
+| 10 scénarios de test, du login au parcours complet | `functional/manual/scenarios/juice-shop/` |
+| Démarche pour automatiser un scénario | `docs/methode-automatisation.md` |
 
 ## Feuille de route
 

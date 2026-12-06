@@ -13,7 +13,7 @@ test.beforeEach(async ({ context, baseURL }) => {
   ]);
 });
 
-test.describe('Juice Shop : smoke', () => {
+test.describe('Juice Shop : smoke', { tag: '@smoke' }, () => {
   test("l'API répond et renvoie sa version", async ({ request }) => {
     const response = await request.get('/rest/admin/application-version');
     expect(response.ok()).toBeTruthy();

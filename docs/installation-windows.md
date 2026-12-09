@@ -85,7 +85,7 @@ Redémarrer maintenant ? (o/N)
 
 ### Étape 4/8 : premier lancement de Docker Desktop
 
-Le script ouvre Docker Desktop et attend jusqu'à 4 minutes que le moteur réponde. À la première ouverture, une fenêtre Docker s'affiche :
+Le script ouvre Docker Desktop et attend jusqu'à 5 minutes que le moteur réponde vraiment (trois réponses de l'API d'affilée : au démarrage, Docker accepte déjà des connexions mais renvoie « Bad Gateway »). À la première ouverture, une fenêtre Docker s'affiche :
 
 1. **Accepter** les conditions d'utilisation (Docker Subscription Service Agreement). Docker Desktop est gratuit pour un usage personnel, l'éducation et les entreprises de moins de 250 salariés et moins de 10 M$ de chiffre d'affaires ; au-delà, une licence payante est nécessaire. À vérifier avant de l'installer chez un client.
 2. Choisir **Use recommended settings**.
@@ -170,6 +170,7 @@ Claude Code installé par winget ne se met pas à jour tout seul : `winget upgra
 | Docker Desktop : « WSL needs updating » | Noyau WSL ancien | `wsl --update` en administrateur, puis redémarrer Docker Desktop |
 | `git`, `node` ou `claude` « n'est pas reconnu » | PATH de la fenêtre pas à jour | Fermer et rouvrir PowerShell |
 | `docker compose up` échoue avec « port is already allocated » | Port 3000 pris par une autre application | Relancer avec `-Port 3001` |
+| « request returned Bad Gateway for API route ... docker_engine » | Moteur Docker encore en démarrage | Le script attend et réessaie 3 fois ; si l'erreur persiste : Docker Desktop > icône baleine > Restart, attendre « Engine running », relancer le script |
 | « Juice Shop ne répond pas » | Image encore en téléchargement, ou conteneur en erreur | `docker compose logs` dans `targets\juice-shop`, puis relancer le script |
 | `git` : « detected dubious ownership » | Dépôt créé en administrateur | `git config --global --add safe.directory C:/Users/<vous>/qarepo` (le script le fait pour le compte qui l'a lancé) |
 | Tests de fumée en échec | Voir le rapport | `npm run report` dans `functional\automated\juice-shop` |

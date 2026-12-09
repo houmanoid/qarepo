@@ -112,6 +112,27 @@ function Attendre-Url([string]$Url, [int]$Secondes) {
     return $false
 }
 
+# Le moteur Docker est prêt quand il répond à de vraies requêtes d'API (version du serveur
+# ET liste des images), plusieurs fois de suite : au démarrage, Docker Desktop accepte déjà
+# des connexions mais renvoie « Bad Gateway » tant que la machine virtuelle n'est pas prête.
+function Test-MoteurDocker {
+    $v = docker version --format '{{.Server.Version}}' 2>$null
+    if ($LASTEXITCODE -ne 0 -or -not $v) { return $false }
+    docker image ls --quiet *> $null
+    return ($LASTEXITCODE -eq 0)
+}
+
+function Attendre-MoteurDocker([int]$Secondes) {
+    $limite = (Get-Date).AddSeconds($Secondes)
+    $succes = 0
+    while ((Get-Date) -lt $limite) {
+        if (Test-MoteurDocker) { $succes++ } else { $succes = 0 }
+        if ($succes -ge 3) { return $true }
+        Start-Sleep -Seconds 3
+    }
+    return $false
+}
+
 $journal = Join-Path $env:TEMP ("installer-windows-{0:yyyyMMdd-HHmmss}.log" -f (Get-Date))
 Start-Transcript -Path $journal | Out-Null
 
@@ -203,25 +224,19 @@ try {
 
     # ------------------------------------------------------------ 4. Docker
     Etape '4/8 Démarrage de Docker Desktop'
-    docker info *> $null
-    if ($LASTEXITCODE -ne 0) {
+    if (-not (Test-MoteurDocker)) {
         if (-not (Test-Path $DockerDesktopExe)) { Echec "Docker Desktop introuvable ($DockerDesktopExe)." }
-        Start-Process -FilePath $DockerDesktopExe
-        Write-Host '  Docker Desktop démarre (jusqu''à 4 minutes au premier lancement).'
+        if (-not (Get-Process -Name 'Docker Desktop' -ErrorAction SilentlyContinue)) { Start-Process -FilePath $DockerDesktopExe }
+        Write-Host '  Attente du moteur Docker (jusqu''à 5 minutes au premier lancement).'
         Write-Host '  Si une fenêtre le demande : acceptez les conditions d''utilisation, choisissez'
         Write-Host '  « Use recommended settings » et passez la connexion au compte Docker (Skip).' -ForegroundColor Yellow
-        $limite = (Get-Date).AddMinutes(4)
-        do {
-            Start-Sleep -Seconds 5
-            docker info *> $null
-        } while ($LASTEXITCODE -ne 0 -and (Get-Date) -lt $limite)
-        if ($LASTEXITCODE -ne 0) {
-            if ($dockerInstalle) {
-                Alerte 'Docker vient d''être installé : fermez votre session Windows (ou redémarrez) pour activer le groupe docker-users, puis relancez le script.'
-                exit $CodeRedemarrage
-            }
-            Echec 'le moteur Docker ne répond pas. Ouvrez Docker Desktop, attendez « Engine running » puis relancez le script.'
+    }
+    if (-not (Attendre-MoteurDocker 300)) {
+        if ($dockerInstalle) {
+            Alerte 'Docker vient d''être installé : fermez votre session Windows (ou redémarrez) pour activer le groupe docker-users, puis relancez le script.'
+            exit $CodeRedemarrage
         }
+        Echec 'le moteur Docker ne répond pas après 5 minutes. Ouvrez Docker Desktop, attendez « Engine running » en bas à gauche, puis relancez le script.'
     }
     Ok "Docker prêt (moteur $(docker version --format '{{.Server.Version}}'))"
 
@@ -265,8 +280,26 @@ try {
     $env:JUICE_SHOP_PORT = "$Port"
     Push-Location (Join-Path $Dossier 'targets\juice-shop')
     try {
-        docker compose up -d
-        Verifier-CodeRetour "docker compose up (port $Port déjà utilisé ? essayez -Port 3001)"
+        # Le moteur peut redémarrer entre l'étape 4 et ici (mise à jour WSL, mode économie) :
+        # on le revérifie, et on réessaie si Docker répond encore « Bad Gateway ».
+        for ($essai = 1; $essai -le 3; $essai++) {
+            if (-not (Attendre-MoteurDocker 180)) {
+                Echec 'le moteur Docker ne répond pas (Docker Desktop encore en démarrage ou arrêté). Attendez « Engine running » dans Docker Desktop puis relancez le script.'
+            }
+            $sortie = docker compose up -d 2>&1 | ForEach-Object { "$_" }
+            $code = $LASTEXITCODE
+            $sortie | Out-Host
+            if ($code -eq 0) { break }
+            $texte = $sortie -join "`n"
+            if ($texte -match 'port is already allocated|address already in use|Only one usage of each socket address|ports are not available') {
+                Echec "le port $Port est déjà utilisé par une autre application : relancez avec -Port 3001."
+            }
+            if ($texte -match 'Bad Gateway|docker_engine|Internal Server Error|daemon is not running|error during connect') {
+                if ($essai -lt 3) { Alerte "moteur Docker pas encore prêt (essai $essai/3) : nouvelle tentative dans 15 s..."; Start-Sleep -Seconds 15; continue }
+                Echec 'le moteur Docker répond encore « Bad Gateway » : redémarrez Docker Desktop (icône de la baleine > Restart), attendez « Engine running » puis relancez le script.'
+            }
+            Echec "docker compose up a échoué (code $code) : voir le message ci-dessus."
+        }
     } finally { Pop-Location }
     Write-Host '  Attente du démarrage de Juice Shop (premier lancement : téléchargement ~150 Mo)...'
     if (-not (Attendre-Url "$JuiceShopUrl/rest/admin/application-version" 180)) {

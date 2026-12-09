@@ -32,6 +32,8 @@ OWASP Juice Shop sert d'application cible fil rouge. Voir `targets/juice-shop/RE
 | 10 scénarios de test, du login au parcours complet | `functional/manual/scenarios/juice-shop/` |
 | Démarche pour automatiser un scénario | `docs/methode-automatisation.md` |
 
+Sous Windows, `scripts/installer-windows.ps1` installe tout le poste (WSL2, Docker Desktop, Node.js, Claude Code), lance Juice Shop et les tests de fumée : voir `docs/installation-windows.md`.
+
 ## Feuille de route
 
 - [ ] Skills : plan de test, génération de cas de test, rapport de campagne

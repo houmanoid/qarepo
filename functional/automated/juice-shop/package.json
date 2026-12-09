@@ -5,8 +5,16 @@
   "description": "Tests fonctionnels automatisés (Playwright) contre OWASP Juice Shop",
   "scripts": {
     "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:scenarios": "playwright test tests/scenarios",
+    "test:p1": "playwright test --grep @P1",
     "test:headed": "playwright test --headed",
-    "report": "playwright show-report reports/html"
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report reports/html",
+    "ex": "playwright test -c playwright.apprentissage.config.ts --project=exercices",
+    "ex:ui": "playwright test -c playwright.apprentissage.config.ts --project=exercices --ui",
+    "ex:solutions": "playwright test -c playwright.apprentissage.config.ts --project=solutions",
+    "ex:report": "playwright show-report reports/apprentissage"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0"

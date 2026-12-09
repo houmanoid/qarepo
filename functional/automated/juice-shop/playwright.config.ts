@@ -1,7 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // Adresse de Juice Shop. Par défaut : l'instance Docker locale de targets/juice-shop.
-const baseURL = process.env.JUICE_SHOP_URL ?? 'http://localhost:3000';
+// 127.0.0.1 plutôt que localhost : sous Windows, localhost peut viser l'IPv6 (::1)
+// alors que le conteneur n'écoute que sur 127.0.0.1.
+const baseURL = process.env.JUICE_SHOP_URL ?? 'http://127.0.0.1:3000';
 
 export default defineConfig({
   testDir: './tests',

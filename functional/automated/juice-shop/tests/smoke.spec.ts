@@ -6,14 +6,14 @@ import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ context, baseURL }) => {
   // Masque la bannière de bienvenue et le bandeau cookies affichés au 1er accès.
-  const url = baseURL ?? 'http://localhost:3000';
+  const url = baseURL ?? 'http://127.0.0.1:3000';
   await context.addCookies([
     { name: 'welcomebanner_status', value: 'dismiss', url },
     { name: 'cookieconsent_status', value: 'dismiss', url },
   ]);
 });
 
-test.describe('Juice Shop : smoke', () => {
+test.describe('Juice Shop : smoke', { tag: '@smoke' }, () => {
   test("l'API répond et renvoie sa version", async ({ request }) => {
     const response = await request.get('/rest/admin/application-version');
     expect(response.ok()).toBeTruthy();

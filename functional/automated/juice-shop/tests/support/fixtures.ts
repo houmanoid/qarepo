@@ -70,7 +70,7 @@ type Fixtures = { customer: Customer };
 
 export const test = base.extend<Fixtures>({
   page: async ({ page, context, baseURL }, use) => {
-    const url = baseURL ?? 'http://localhost:3000';
+    const url = baseURL ?? 'http://127.0.0.1:3000';
     await context.addCookies([
       { name: 'welcomebanner_status', value: 'dismiss', url },
       { name: 'cookieconsent_status', value: 'dismiss', url },

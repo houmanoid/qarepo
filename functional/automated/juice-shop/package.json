@@ -10,7 +10,11 @@
     "test:p1": "playwright test --grep @P1",
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
-    "report": "playwright show-report reports/html"
+    "report": "playwright show-report reports/html",
+    "ex": "playwright test -c playwright.apprentissage.config.ts --project=exercices",
+    "ex:ui": "playwright test -c playwright.apprentissage.config.ts --project=exercices --ui",
+    "ex:solutions": "playwright test -c playwright.apprentissage.config.ts --project=solutions",
+    "ex:report": "playwright show-report reports/apprentissage"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0"

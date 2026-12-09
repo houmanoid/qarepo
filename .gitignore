@@ -4,3 +4,6 @@ node_modules/
 reports/
 test-results/
 playwright-report/
+
+# Captures de référence des exercices de prise en main (propres à chaque poste)
+functional/automated/juice-shop/apprentissage/**/__captures__/

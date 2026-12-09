@@ -11,6 +11,7 @@ Premiers tests fonctionnels automatisés du toolkit, écrits avec [Playwright](h
 | `tests/support/fixtures.ts` | Socle commun : bannières masquées, client fictif créé par API, actions métier (connexion, recherche, panier) |
 | `tests/support/checkout.ts` | Étapes du tunnel de commande (adresse, livraison, carte) partagées par SC-09 et SC-10 |
 | `playwright.config.ts` | Configuration (adresse cible, navigateur, rapports) |
+| `apprentissage/` + `playwright.apprentissage.config.ts` | 4 exercices de prise en main et leurs solutions (voir `docs/prise-en-main-playwright.md`) : `npm run ex`, `npm run ex:ui`, `npm run ex:solutions` |
 
 ## Lancer les tests
 
@@ -40,7 +41,7 @@ Premiers tests fonctionnels automatisés du toolkit, écrits avec [Playwright](h
    npm run report           # ouvre le rapport HTML (reports/html)
    ```
 
-Pour viser une autre adresse que `http://localhost:3000` :
+Pour viser une autre adresse que `http://127.0.0.1:3000` :
 
 ```bash
 JUICE_SHOP_URL=http://localhost:3001 npm test

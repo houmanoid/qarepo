@@ -1,0 +1,2 @@
+# Les scripts PowerShell sont extraits en CRLF sous Windows.
+*.ps1 text eol=crlf
